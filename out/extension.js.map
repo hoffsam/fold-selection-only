@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "file": "extension.js",
+  "sources": [
+    "../src/extension.ts"
+  ],
+  "names": [],
+  "mappings": ""
+}

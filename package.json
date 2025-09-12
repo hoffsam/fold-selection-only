@@ -1,0 +1,47 @@
+{
+  "name": "fold-selection-only",
+  "displayName": "Fold Selection Only",
+  "version": "0.0.1",
+  "publisher": "Sammy",
+  "engines": {
+    "vscode": "^1.84.0"
+  },
+  "activationEvents": [
+    "onCommand:foldSelectionOnly.run"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "foldSelectionOnly.run",
+        "title": "Fold: Everything Inside Selection"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "foldSelectionOnly.run",
+        "key": "ctrl+k ctrl+,",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "main": "./out/extension.js",
+  "scripts": {
+    "vscode:prepublish": "tsc -p ./",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.84.0",
+    "typescript": "^5.6.0",
+    "tslib": "^2.6.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://gitub.com/hoffsam/fold-selection-only.git"
+  },
+  "license": "MIT",
+  "categories": [
+    "Other"
+  ]
+}
