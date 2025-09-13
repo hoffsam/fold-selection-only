@@ -1,28 +1,53 @@
 {
   "name": "fold-selection-only",
-  "displayName": "Fold Selection Only",
-  "version": "0.0.1",
+  "displayName": "Fold/Unfold Selection Only",
+  "version": "1.0.8",
   "publisher": "Sammy",
+  "icon": "media/icon.png",
   "engines": {
     "vscode": "^1.84.0"
   },
   "activationEvents": [
-    "onCommand:foldSelectionOnly.run"
+    "onStartupFinished",
+    "onCommand:foldSelectionOnly.fold",
+    "onCommand:foldSelectionOnly.unfold",
+    "onCommand:foldSelectionOnly.toggle"
   ],
   "contributes": {
     "commands": [
-      {
-        "command": "foldSelectionOnly.run",
-        "title": "Fold: Everything Inside Selection"
-      }
+      { "command": "foldSelectionOnly.fold", "title": "Fold Selected", "category": "Folding" },
+      { "command": "foldSelectionOnly.unfold", "title": "Unfold Selected", "category": "Folding" },
+      { "command": "foldSelectionOnly.toggle", "title": "Fold/Unfold Selected", "category": "Folding" }
     ],
     "keybindings": [
+      { "command": "foldSelectionOnly.fold",   "key": "ctrl+k ctrl+,", "when": "editorTextFocus && editorHasSelection" },
+      { "command": "foldSelectionOnly.unfold", "key": "ctrl+k ctrl+.", "when": "editorTextFocus && editorHasSelection" },
+      { "command": "foldSelectionOnly.toggle", "key": "ctrl+k ctrl+;", "when": "editorTextFocus && editorHasSelection" }
+    ],
+    "submenus": [
+    { "id": "foldSelectionOnly.folding", "label": "Fold / Unfold" }
+  ],
+  "menus": {
+    "editor/context": [
       {
-        "command": "foldSelectionOnly.run",
-        "key": "ctrl+k ctrl+,",
-        "when": "editorTextFocus"
+        "submenu": "foldSelectionOnly.folding",
+        "group": "2_folding@0",
+        "when": "foldSelectionOnly.injectRightClickSubmenu"
       }
+    ],
+
+    "foldSelectionOnly.folding": [
+      { "command": "foldSelectionOnly.toggle", "group": "rightclickcodefolding_group_0@0", "when": "editorHasSelection" },
+      { "command": "foldSelectionOnly.fold",   "group": "rightclickcodefolding_group_0@1", "when": "editorHasSelection" },
+      { "command": "foldSelectionOnly.unfold", "group": "rightclickcodefolding_group_0@2", "when": "editorHasSelection" }
+    ],
+
+    "rightclickcodefolding": [
+      { "command": "foldSelectionOnly.toggle", "group": "rightclickcodefolding_group_0@100", "when": "editorHasSelection" },
+      { "command": "foldSelectionOnly.fold",   "group": "rightclickcodefolding_group_1@100", "when": "editorHasSelection" },
+      { "command": "foldSelectionOnly.unfold", "group": "rightclickcodefolding_group_2@100", "when": "editorHasSelection" }
     ]
+    }
   },
   "main": "./out/extension.js",
   "scripts": {
@@ -38,7 +63,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://gitub.com/hoffsam/fold-selection-only.git"
+    "url": "https://github.com/hoffsam/fold-selection-only.git"
   },
   "license": "MIT",
   "categories": [

@@ -1,0 +1,8 @@
+node_modules/
+out/
+package-lock.json
+fold-selection-only-0.0.1.vsix
+out/extension.js
+out/extension.js.map
+out/extension.js
+out/extension.js.map
